@@ -1,0 +1,293 @@
+volumes:
+  orderer1.lc.com:
+  orderer2.lc.com:
+  orderer3.lc.com:
+  peer0.importer.lc.com:
+  peer0.exporter.lc.com:
+  peer0.issuingbank.lc.com:
+  peer0.advisingbank.lc.com:
+
+networks:
+  lc:
+    name: fabric_lc
+    external: true
+
+services:
+  orderer1.lc.com:
+    image: hyperledger/fabric-orderer:2.5.15
+    labels:
+      service: hyperledger-fabric
+    container_name: orderer1.lc.com
+    environment:
+      - FABRIC_LOGGING_SPEC=INFO
+      - ORDERER_GENERAL_LISTENADDRESS=0.0.0.0
+      - ORDERER_GENERAL_LISTENPORT=7050
+      - ORDERER_GENERAL_LOCALMSPID=OrdererOrgMSP
+      - ORDERER_GENERAL_LOCALMSPDIR=/var/hyperledger/orderer/msp
+      - ORDERER_GENERAL_TLS_ENABLED=true
+      - ORDERER_GENERAL_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_CLUSTER_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_GENERAL_BOOTSTRAPMETHOD=none
+      - ORDERER_CHANNELPARTICIPATION_ENABLED=true
+      - ORDERER_ADMIN_TLS_ENABLED=true
+      - ORDERER_ADMIN_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_ADMIN_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_ADMIN_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_ADMIN_TLS_CLIENTROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_ADMIN_LISTENADDRESS=0.0.0.0:7053
+      - ORDERER_OPERATIONS_LISTENADDRESS=0.0.0.0:9443
+      - ORDERER_METRICS_PROVIDER=prometheus
+    working_dir: /root
+    command: orderer
+    ports:
+      - "7050:7050"
+      - "7053:7053"
+      - "9443:9443"
+    volumes:
+      - ../organizations/ordererOrganizations/lc.com/orderers/orderer1.lc.com/msp:/var/hyperledger/orderer/msp
+      - ../organizations/ordererOrganizations/lc.com/orderers/orderer1.lc.com/tls:/var/hyperledger/orderer/tls
+      - orderer1.lc.com:/var/hyperledger/production/orderer
+    networks:
+      - lc
+
+  orderer2.lc.com:
+    image: hyperledger/fabric-orderer:2.5.15
+    labels:
+      service: hyperledger-fabric
+    container_name: orderer2.lc.com
+    environment:
+      - FABRIC_LOGGING_SPEC=INFO
+      - ORDERER_GENERAL_LISTENADDRESS=0.0.0.0
+      - ORDERER_GENERAL_LISTENPORT=7050
+      - ORDERER_GENERAL_LOCALMSPID=OrdererOrgMSP
+      - ORDERER_GENERAL_LOCALMSPDIR=/var/hyperledger/orderer/msp
+      - ORDERER_GENERAL_TLS_ENABLED=true
+      - ORDERER_GENERAL_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_CLUSTER_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_GENERAL_BOOTSTRAPMETHOD=none
+      - ORDERER_CHANNELPARTICIPATION_ENABLED=true
+      - ORDERER_ADMIN_TLS_ENABLED=true
+      - ORDERER_ADMIN_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_ADMIN_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_ADMIN_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_ADMIN_TLS_CLIENTROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_ADMIN_LISTENADDRESS=0.0.0.0:7053
+      - ORDERER_OPERATIONS_LISTENADDRESS=0.0.0.0:9443
+      - ORDERER_METRICS_PROVIDER=prometheus
+    working_dir: /root
+    command: orderer
+    ports:
+      - "8050:7050"
+      - "8053:7053"
+      - "9543:9443"
+    volumes:
+      - ../organizations/ordererOrganizations/lc.com/orderers/orderer2.lc.com/msp:/var/hyperledger/orderer/msp
+      - ../organizations/ordererOrganizations/lc.com/orderers/orderer2.lc.com/tls:/var/hyperledger/orderer/tls
+      - orderer2.lc.com:/var/hyperledger/production/orderer
+    networks:
+      - lc
+
+  orderer3.lc.com:
+    image: hyperledger/fabric-orderer:2.5.15
+    labels:
+      service: hyperledger-fabric
+    container_name: orderer3.lc.com
+    environment:
+      - FABRIC_LOGGING_SPEC=INFO
+      - ORDERER_GENERAL_LISTENADDRESS=0.0.0.0
+      - ORDERER_GENERAL_LISTENPORT=7050
+      - ORDERER_GENERAL_LOCALMSPID=OrdererOrgMSP
+      - ORDERER_GENERAL_LOCALMSPDIR=/var/hyperledger/orderer/msp
+      - ORDERER_GENERAL_TLS_ENABLED=true
+      - ORDERER_GENERAL_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_CLUSTER_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_GENERAL_BOOTSTRAPMETHOD=none
+      - ORDERER_CHANNELPARTICIPATION_ENABLED=true
+      - ORDERER_ADMIN_TLS_ENABLED=true
+      - ORDERER_ADMIN_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_ADMIN_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_ADMIN_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_ADMIN_TLS_CLIENTROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_ADMIN_LISTENADDRESS=0.0.0.0:7053
+      - ORDERER_OPERATIONS_LISTENADDRESS=0.0.0.0:9443
+      - ORDERER_METRICS_PROVIDER=prometheus
+    working_dir: /root
+    command: orderer
+    ports:
+      - "9050:7050"
+      - "9053:7053"
+      - "9643:9443"
+    volumes:
+      - ../organizations/ordererOrganizations/lc.com/orderers/orderer3.lc.com/msp:/var/hyperledger/orderer/msp
+      - ../organizations/ordererOrganizations/lc.com/orderers/orderer3.lc.com/tls:/var/hyperledger/orderer/tls
+      - orderer3.lc.com:/var/hyperledger/production/orderer
+    networks:
+      - lc
+
+  peer0.importer.lc.com:
+    image: hyperledger/fabric-peer:2.5.15
+    labels:
+      service: hyperledger-fabric
+    container_name: peer0.importer.lc.com
+    environment:
+      - CORE_VM_ENDPOINT=unix:///host/var/run/docker.sock
+      - CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=fabric_lc
+      - FABRIC_LOGGING_SPEC=INFO
+      - CORE_PEER_TLS_ENABLED=true
+      - CORE_PEER_PROFILE_ENABLED=false
+      - CORE_PEER_ID=peer0.importer.lc.com
+      - CORE_PEER_ADDRESS=peer0.importer.lc.com:7051
+      - CORE_PEER_LISTENADDRESS=0.0.0.0:7051
+      - CORE_PEER_CHAINCODEADDRESS=peer0.importer.lc.com:7052
+      - CORE_PEER_CHAINCODELISTENADDRESS=0.0.0.0:7052
+      - CORE_PEER_GOSSIP_BOOTSTRAP=peer0.importer.lc.com:7051
+      - CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer0.importer.lc.com:7051
+      - CORE_PEER_LOCALMSPID=ImporterOrgMSP
+      - CORE_OPERATIONS_LISTENADDRESS=peer0.importer.lc.com:9444
+      - CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/fabric/msp
+      - CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/fabric/tls/server.crt
+      - CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/fabric/tls/server.key
+      - CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/tls/ca.crt
+      - CORE_METRICS_PROVIDER=prometheus
+      - CORE_CHAINCODE_EXECUTETIMEOUT=300s
+    volumes:
+      - /var/run/docker.sock:/host/var/run/docker.sock
+      - ../organizations/peerOrganizations/importer.lc.com/peers/peer0.importer.lc.com/msp:/etc/hyperledger/fabric/msp
+      - ../organizations/peerOrganizations/importer.lc.com/peers/peer0.importer.lc.com/tls:/etc/hyperledger/fabric/tls
+      - peer0.importer.lc.com:/var/hyperledger/production
+    working_dir: /root
+    command: peer node start
+    ports:
+      - "7051:7051"
+      - "9444:9444"
+    networks:
+      - lc
+
+  peer0.exporter.lc.com:
+    image: hyperledger/fabric-peer:2.5.15
+    labels:
+      service: hyperledger-fabric
+    container_name: peer0.exporter.lc.com
+    environment:
+      - CORE_VM_ENDPOINT=unix:///host/var/run/docker.sock
+      - CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=fabric_lc
+      - FABRIC_LOGGING_SPEC=INFO
+      - CORE_PEER_TLS_ENABLED=true
+      - CORE_PEER_PROFILE_ENABLED=false
+      - CORE_PEER_ID=peer0.exporter.lc.com
+      - CORE_PEER_ADDRESS=peer0.exporter.lc.com:8051
+      - CORE_PEER_LISTENADDRESS=0.0.0.0:8051
+      - CORE_PEER_CHAINCODEADDRESS=peer0.exporter.lc.com:8052
+      - CORE_PEER_CHAINCODELISTENADDRESS=0.0.0.0:8052
+      - CORE_PEER_GOSSIP_BOOTSTRAP=peer0.exporter.lc.com:8051
+      - CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer0.exporter.lc.com:8051
+      - CORE_PEER_LOCALMSPID=ExporterOrgMSP
+      - CORE_OPERATIONS_LISTENADDRESS=peer0.exporter.lc.com:9445
+      - CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/fabric/msp
+      - CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/fabric/tls/server.crt
+      - CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/fabric/tls/server.key
+      - CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/tls/ca.crt
+      - CORE_METRICS_PROVIDER=prometheus
+      - CORE_CHAINCODE_EXECUTETIMEOUT=300s
+    volumes:
+      - /var/run/docker.sock:/host/var/run/docker.sock
+      - ../organizations/peerOrganizations/exporter.lc.com/peers/peer0.exporter.lc.com/msp:/etc/hyperledger/fabric/msp
+      - ../organizations/peerOrganizations/exporter.lc.com/peers/peer0.exporter.lc.com/tls:/etc/hyperledger/fabric/tls
+      - peer0.exporter.lc.com:/var/hyperledger/production
+    working_dir: /root
+    command: peer node start
+    ports:
+      - "8051:8051"
+      - "9445:9445"
+    networks:
+      - lc
+
+  peer0.issuingbank.lc.com:
+    image: hyperledger/fabric-peer:2.5.15
+    labels:
+      service: hyperledger-fabric
+    container_name: peer0.issuingbank.lc.com
+    environment:
+      - CORE_VM_ENDPOINT=unix:///host/var/run/docker.sock
+      - CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=fabric_lc
+      - FABRIC_LOGGING_SPEC=INFO
+      - CORE_PEER_TLS_ENABLED=true
+      - CORE_PEER_PROFILE_ENABLED=false
+      - CORE_PEER_ID=peer0.issuingbank.lc.com
+      - CORE_PEER_ADDRESS=peer0.issuingbank.lc.com:9051
+      - CORE_PEER_LISTENADDRESS=0.0.0.0:9051
+      - CORE_PEER_CHAINCODEADDRESS=peer0.issuingbank.lc.com:9052
+      - CORE_PEER_CHAINCODELISTENADDRESS=0.0.0.0:9052
+      - CORE_PEER_GOSSIP_BOOTSTRAP=peer0.issuingbank.lc.com:9051
+      - CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer0.issuingbank.lc.com:9051
+      - CORE_PEER_LOCALMSPID=IssuingBankOrgMSP
+      - CORE_OPERATIONS_LISTENADDRESS=peer0.issuingbank.lc.com:9446
+      - CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/fabric/msp
+      - CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/fabric/tls/server.crt
+      - CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/fabric/tls/server.key
+      - CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/tls/ca.crt
+      - CORE_METRICS_PROVIDER=prometheus
+      - CORE_CHAINCODE_EXECUTETIMEOUT=300s
+    volumes:
+      - /var/run/docker.sock:/host/var/run/docker.sock
+      - ../organizations/peerOrganizations/issuingbank.lc.com/peers/peer0.issuingbank.lc.com/msp:/etc/hyperledger/fabric/msp
+      - ../organizations/peerOrganizations/issuingbank.lc.com/peers/peer0.issuingbank.lc.com/tls:/etc/hyperledger/fabric/tls
+      - peer0.issuingbank.lc.com:/var/hyperledger/production
+    working_dir: /root
+    command: peer node start
+    ports:
+      - "9051:9051"
+      - "9446:9446"
+    networks:
+      - lc
+
+  peer0.advisingbank.lc.com:
+    image: hyperledger/fabric-peer:2.5.15
+    labels:
+      service: hyperledger-fabric
+    container_name: peer0.advisingbank.lc.com
+    environment:
+      - CORE_VM_ENDPOINT=unix:///host/var/run/docker.sock
+      - CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=fabric_lc
+      - FABRIC_LOGGING_SPEC=INFO
+      - CORE_PEER_TLS_ENABLED=true
+      - CORE_PEER_PROFILE_ENABLED=false
+      - CORE_PEER_ID=peer0.advisingbank.lc.com
+      - CORE_PEER_ADDRESS=peer0.advisingbank.lc.com:10051
+      - CORE_PEER_LISTENADDRESS=0.0.0.0:10051
+      - CORE_PEER_CHAINCODEADDRESS=peer0.advisingbank.lc.com:10052
+      - CORE_PEER_CHAINCODELISTENADDRESS=0.0.0.0:10052
+      - CORE_PEER_GOSSIP_BOOTSTRAP=peer0.advisingbank.lc.com:10051
+      - CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer0.advisingbank.lc.com:10051
+      - CORE_PEER_LOCALMSPID=AdvisingBankOrgMSP
+      - CORE_OPERATIONS_LISTENADDRESS=peer0.advisingbank.lc.com:9447
+      - CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/fabric/msp
+      - CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/fabric/tls/server.crt
+      - CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/fabric/tls/server.key
+      - CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/tls/ca.crt
+      - CORE_METRICS_PROVIDER=prometheus
+      - CORE_CHAINCODE_EXECUTETIMEOUT=300s
+    volumes:
+      - /var/run/docker.sock:/host/var/run/docker.sock
+      - ../organizations/peerOrganizations/advisingbank.lc.com/peers/peer0.advisingbank.lc.com/msp:/etc/hyperledger/fabric/msp
+      - ../organizations/peerOrganizations/advisingbank.lc.com/peers/peer0.advisingbank.lc.com/tls:/etc/hyperledger/fabric/tls
+      - peer0.advisingbank.lc.com:/var/hyperledger/production
+    working_dir: /root
+    command: peer node start
+    ports:
+      - "10051:10051"
+      - "9447:9447"
+    networks:
+      - lc

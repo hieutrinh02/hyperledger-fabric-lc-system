@@ -1,0 +1,17 @@
+peer:
+  id: cli
+  networkId: hyperledger-fabric-lc-system
+  address: 127.0.0.1:7051
+  localMspId: SampleOrg
+  mspConfigPath: msp
+  tls:
+    enabled: false
+    rootcert:
+      file: tls/ca.crt
+  BCCSP:
+    Default: SW
+    SW:
+      Hash: SHA2
+      Security: 256
+      FileKeyStore:
+        KeyStore:

@@ -1,0 +1,37 @@
+# Local environment
+.env
+.env.local
+.env.*.local
+
+# Fabric generated material
+infrastructure/fabric/channel-artifacts/*
+!infrastructure/fabric/channel-artifacts/.gitkeep
+infrastructure/fabric/organizations/peerOrganizations/
+infrastructure/fabric/organizations/ordererOrganizations/
+infrastructure/fabric/organizations/fabric-ca/*/*
+!infrastructure/fabric/organizations/fabric-ca/*/.gitkeep
+!infrastructure/fabric/organizations/fabric-ca/registerEnroll.sh
+infrastructure/fabric/organizations/fabric-ca-client-config.yaml
+
+# Fabric CLI binaries downloaded locally
+tools/bin/*
+!tools/bin/.gitkeep
+
+# Go build/test output
+applications/backend/backend
+*.test
+coverage.out
+
+# Chaincode build/cache output
+chaincode/lc/.gocache/
+chaincode/lc/vendor/
+chaincode/token/.gocache/
+chaincode/token/vendor/
+
+# Frontend dependencies/build output
+applications/frontend/node_modules/
+applications/frontend/dist/
+applications/frontend/tsconfig.tsbuildinfo
+
+# OS/editor noise
+.DS_Store
